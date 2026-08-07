@@ -16,21 +16,15 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-glow hero-glow-one" />
-        <div className="hero-glow hero-glow-two" />
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="hero-label">
-              <span className="dot" />
-              Precision turned component manufacturer | {company.location}
-            </div>
             <h1>
               Premium precision for
               <span className="highlight"> industrial components </span>
               that need to perform every time.
             </h1>
             <p className="hero-desc">
-              Koteswari Engineering Works manufactures critical turned parts for instrumentation,
+              KEW manufactures critical turned parts for instrumentation,
               valves, sensors, railway systems, nuclear applications, and general engineering OEMs.
             </p>
             <div className="hero-btns">
@@ -97,7 +91,7 @@ export default function Home() {
         <div className="container">
           <div className="story-grid">
             <AnimateOnScroll className="story-media">
-              <img src="/images/about_company.png" alt="Koteswari Engineering Works facility" />
+              <img src="/images/about_company.png" alt="KEW facility" />
               <div className="experience-badge">
                 <div className="number">25+</div>
                 <div className="label">Years of trusted manufacturing support</div>

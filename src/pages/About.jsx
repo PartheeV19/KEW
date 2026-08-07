@@ -7,7 +7,7 @@ export default function About() {
   return (
     <>
       <PageHeader
-        label="About Koteswari Engineering"
+        label="About KEW"
         title="A precision partner"
         highlight="built on consistency"
         description="Decades of turned-component manufacturing experience shaped into a cleaner, more dependable customer experience."
@@ -18,7 +18,7 @@ export default function About() {
         <div className="container">
           <div className="story-grid">
             <AnimateOnScroll className="story-media">
-              <img src="/images/about_company.png" alt="Koteswari Engineering Works manufacturing setup" />
+              <img src="/images/about_company.png" alt="KEW manufacturing setup" />
               <div className="experience-badge">
                 <div className="number">25+</div>
                 <div className="label">Years of production experience</div>
@@ -32,7 +32,7 @@ export default function About() {
                 <span> build repeat orders around</span>
               </h2>
               <p>
-                Koteswari Engineering Works manufactures precision turned components for industries
+                KEW manufactures precision turned components for industries
                 that cannot afford unreliable batches, vague communication, or inconsistent process
                 control. The shop is designed around dependable execution, not visual noise.
               </p>

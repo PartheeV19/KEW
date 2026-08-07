@@ -30,8 +30,7 @@ export default function Navbar() {
         <Link to="/" className="navbar-brand" onClick={closeMenu}>
           <span className="logo-icon">KE</span>
           <span className="logo-text">
-            <span className="company-name">{company.shortName}</span>
-            <span className="company-tagline">{company.tagline}</span>
+            <span className="company-name">KEW</span>
           </span>
         </Link>
 
@@ -51,10 +50,6 @@ export default function Navbar() {
           </div>
 
           <div className="nav-actions">
-            <a href={`tel:${company.phones[0].replace(/\s+/g, '')}`} className="nav-contact-chip" onClick={closeMenu}>
-              <i className="fas fa-phone-volume" />
-              <span>{company.phones[0]}</span>
-            </a>
             <Link to="/rfq" className="btn btn-primary btn-sm" onClick={closeMenu}>
               Request Quote <i className="fas fa-arrow-right" />
             </Link>

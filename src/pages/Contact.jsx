@@ -49,7 +49,7 @@ export default function Contact() {
 
             <AnimateOnScroll className="visit-card">
               <div className="visit-card-media">
-                <img src="/images/manufacturing_floor.png" alt="Manufacturing floor at Koteswari Engineering Works" />
+                <img src="/images/manufacturing_floor.png" alt="Manufacturing floor at KEW" />
               </div>
               <div className="visit-card-copy">
                 <div className="section-label">Visit and review</div>

@@ -53,7 +53,7 @@ export default function ContactForm({
     return nextErrors;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const form = event.currentTarget;
@@ -65,10 +65,32 @@ export default function ContactForm({
       return;
     }
 
-    setErrors({});
-    setSuccess(true);
-    form.reset();
-    setFileName('');
+    // TODO: Replace with your actual form submission endpoint (e.g., Formspree URL)
+    const formEndpoint = 'https://formspree.io/f/YOUR_FORM_ID'; 
+    
+    try {
+      /* Uncomment this block when you have your endpoint ready
+      const response = await fetch(formEndpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error('Form submission failed');
+      }
+      */
+      
+      setErrors({});
+      setSuccess(true);
+      form.reset();
+      setFileName('');
+    } catch (error) {
+      console.error("Form submission error", error);
+      // Handle error state if necessary
+    }
   };
 
   return (

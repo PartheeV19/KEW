@@ -1,6 +1,6 @@
 export const company = {
-  name: 'Koteswari Engineering Works',
-  shortName: 'Koteswari Engineering',
+  name: 'KEW',
+  shortName: 'KEW',
   tagline: 'Precision turned components for critical industries',
   location: 'Hyderabad, Telangana, India',
   phones: ['+91 XXXXX XXXXX', '+91 XXXXX XXXXX'],
