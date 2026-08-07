@@ -25,39 +25,110 @@ export default async function handler(req, res) {
       });
     }
 
-    const submissionType = mode === 'rfq' ? 'Request For Quote (RFQ)' : 'General Inquiry';
+    const isRfq = mode === 'rfq';
+    const submissionType = isRfq ? 'Request For Quote (RFQ)' : 'General Inquiry';
     
     console.log(`[Vercel API] New ${submissionType} received from ${name} (${email})`);
 
-    // OPTIONAL: Send email notification via Resend API if RESEND_API_KEY is configured in Vercel
+    // Send email notification via Resend API if RESEND_API_KEY environment variable is configured
     if (process.env.RESEND_API_KEY) {
+      const recipientEmail = process.env.NOTIFICATION_TO_EMAIL || 'info@koteswariengineering.com';
+      const senderEmail = process.env.NOTIFICATION_FROM_EMAIL || 'onboarding@resend.dev';
+
       const emailPayload = {
-        from: process.env.NOTIFICATION_FROM_EMAIL || 'onboarding@resend.dev',
-        to: process.env.NOTIFICATION_TO_EMAIL || 'info@koteswariengineering.com',
-        subject: `[Website Form] ${submissionType} from ${name}`,
+        from: senderEmail,
+        to: recipientEmail,
+        reply_to: email, // Direct reply to the user's email when hitting "Reply" in inbox
+        subject: `[${submissionType}] ${name} - ${company ? company : 'Website Inquiry'}`,
         html: `
-          <h2>New ${submissionType}</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Company:</strong> ${company || 'N/A'}</p>
-          <p><strong>Phone:</strong> ${phone || 'N/A'}</p>
-          ${mode === 'rfq' ? `
-            <p><strong>Material:</strong> ${material || 'N/A'}</p>
-            <p><strong>Batch / Volume:</strong> ${quantity || 'N/A'}</p>
-            <p><strong>Attached Drawing:</strong> ${fileName || 'None provided'}</p>
-          ` : `
-            <p><strong>Subject:</strong> ${subject || 'N/A'}</p>
-            <p><strong>Timeline:</strong> ${timeline || 'N/A'}</p>
-          `}
-          <p><strong>Message / Requirements:</strong></p>
-          <blockquote style="background:#f4f4f4; padding:12px; border-left:4px solid #333;">
-            ${message.replace(/\n/g, '<br/>')}
-          </blockquote>
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="utf-8">
+            <style>
+              body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f8; margin: 0; padding: 20px; color: #1e293b; }
+              .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; }
+              .header { background: #0f172a; color: #ffffff; padding: 24px; text-align: left; }
+              .header h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.5px; }
+              .header p { margin: 6px 0 0 0; color: #94a3b8; font-size: 14px; }
+              .content { padding: 24px; }
+              .badge { display: inline-block; padding: 4px 10px; background: #e0f2fe; color: #0369a1; border-radius: 4px; font-weight: 600; font-size: 12px; margin-bottom: 16px; text-transform: uppercase; }
+              .table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+              .table td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+              .table td.label { font-weight: 600; color: #64748b; width: 35%; background: #f8fafc; }
+              .message-box { background: #f8fafc; border-left: 4px solid #0284c7; padding: 16px; border-radius: 0 6px 6px 0; margin-top: 12px; }
+              .message-box h4 { margin: 0 0 8px 0; font-size: 13px; color: #475569; text-transform: uppercase; }
+              .message-box p { margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-line; color: #0f172a; }
+              .footer { background: #f8fafc; padding: 16px 24px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 12px; color: #94a3b8; }
+            </style>
+          </head>
+          <body>
+            <div class="container">
+              <div class="header">
+                <h1>Koteswari Engineering Works</h1>
+                <p>New website lead received</p>
+              </div>
+              <div class="content">
+                <span class="badge">${submissionType}</span>
+                <table class="table">
+                  <tr>
+                    <td class="label">Full Name</td>
+                    <td><strong>${name}</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="label">Email Address</td>
+                    <td><a href="mailto:${email}">${email}</a></td>
+                  </tr>
+                  <tr>
+                    <td class="label">Phone</td>
+                    <td>${phone ? phone : '<em>Not provided</em>'}</td>
+                  </tr>
+                  <tr>
+                    <td class="label">Company</td>
+                    <td>${company ? company : '<em>Not provided</em>'}</td>
+                  </tr>
+                  ${isRfq ? `
+                    <tr>
+                      <td class="label">Material Specification</td>
+                      <td><strong>${material || 'Not specified'}</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="label">Batch / Volume</td>
+                      <td><strong>${quantity || 'Not specified'}</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="label">Drawing File</td>
+                      <td>${fileName ? `📎 <strong>${fileName}</strong> (Attached)` : '<em>No drawing attached</em>'}</td>
+                    </tr>
+                  ` : `
+                    <tr>
+                      <td class="label">Subject</td>
+                      <td>${subject ? subject : 'General Inquiry'}</td>
+                    </tr>
+                    <tr>
+                      <td class="label">Required Timeline</td>
+                      <td>${timeline ? timeline : 'Not specified'}</td>
+                    </tr>
+                  `}
+                </table>
+
+                <div class="message-box">
+                  <h4>Requirement Details / Notes</h4>
+                  <p>${message}</p>
+                </div>
+              </div>
+              <div class="footer">
+                This lead was captured by your website contact form hosted on Vercel.<br/>
+                Hit <strong>Reply</strong> in your email client to respond directly to ${email}.
+              </div>
+            </div>
+          </body>
+          </html>
         `,
       };
 
       if (fileName && fileData) {
-        // fileData format: "data:application/pdf;base64,JVBERi..."
+        // Extract base64 content
         const base64Content = fileData.includes(',') ? fileData.split(',')[1] : fileData;
         emailPayload.attachments = [
           {
@@ -79,7 +150,11 @@ export default async function handler(req, res) {
       if (!resendResponse.ok) {
         const errorData = await resendResponse.json();
         console.error('[Resend Error]', errorData);
+      } else {
+        console.log(`[Resend Success] Email sent to ${recipientEmail}`);
       }
+    } else {
+      console.warn('[Vercel API] RESEND_API_KEY is not set. Submission logged to console only.');
     }
 
     return res.status(200).json({
